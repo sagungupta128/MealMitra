@@ -1,0 +1,402 @@
+/* ==========================================================================
+   MealMitra — Responsive Stylesheet
+   Breakpoints:
+     - <= 1100px : Compact Desktop / Large Tablet
+     - <= 960px  : Tablet
+     - <= 680px  : Mobile
+     - <= 440px  : Small Mobile
+   ========================================================================== */
+
+/* Large Tablet / Compact Desktop */
+@media (max-width: 1100px) {
+  .hero-grid {
+    gap: 2.75rem;
+  }
+
+  .donations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+    max-width: 420px;
+  }
+
+  .floating-top {
+    left: -0.35rem;
+  }
+
+  .floating-bottom {
+    right: -0.25rem;
+  }
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding: 2.75rem 0 3.75rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-content {
+    max-width: 640px;
+  }
+
+  .hero-media {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .hero-photo-card {
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .steps-connector {
+    display: none;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-col:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  .container {
+    padding: 0 1.15rem;
+  }
+
+  .section {
+    padding: 3.75rem 0;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .hero {
+    padding: 2rem 0 3rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 9vw, 2.85rem);
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .hero-trust {
+    align-items: flex-start;
+  }
+
+  .hero-media {
+    padding: 0.5rem 0;
+  }
+
+  .hero-decor-ring,
+  .hero-decor-dots {
+    display: none;
+  }
+
+  .floating-top {
+    top: 1rem;
+    left: 0.65rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .floating-bottom {
+    bottom: 1rem;
+    right: 0.65rem;
+    padding: 0.65rem 0.9rem;
+    max-width: 195px;
+  }
+
+  .stats-section {
+    padding: 0.75rem 0 3.25rem;
+  }
+
+  .stats-wrapper {
+    padding: 1.65rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .demo-notice {
+    white-space: normal;
+  }
+
+  .donations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-panel {
+    padding: 2rem 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .cta-banner {
+    padding: 3.25rem 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta-actions .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .modal-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal-details-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 440px) {
+  .mobile-nav-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-top .floating-value {
+    font-size: 0.8rem;
+  }
+
+  .floating-caption {
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   PHASE 3 — INNER PAGES RESPONSIVE RULES
+   ========================================================================== */
+
+/* Large Tablet / Compact Desktop */
+@media (max-width: 1100px) {
+  .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workflow-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .workflow-timeline::before {
+    display: none;
+  }
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+  .page-hero-grid,
+  .about-story-grid,
+  .contrast-grid,
+  .mv-grid,
+  .safety-grid,
+  .contact-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-info-grid .contact-info-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .story-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .workflow-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .safety-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .page-hero,
+  .page-hero-centered {
+    padding: 2.5rem 0 2.75rem;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+
+  .story-highlights,
+  .values-grid,
+  .workflow-timeline,
+  .safety-cards,
+  .contact-info-grid,
+  .form-row,
+  .confirm-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-grid .contact-info-card:last-child {
+    grid-column: auto;
+  }
+
+  .contrast-card,
+  .mv-card,
+  .safety-panel,
+  .contact-side-panel,
+  .form-card {
+    padding: 1.75rem 1.35rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .timeline-marker {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .faq-trigger {
+    padding: 1rem 1.1rem;
+    font-size: 0.96rem;
+  }
+
+  .faq-panel {
+    padding: 0 1.1rem 1.15rem;
+  }
+}
+
+/* ==========================================================================
+   PHASE 4 — AUTHENTICATION PAGES RESPONSIVE RULES
+   ========================================================================== */
+@media (max-width: 960px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand-panel {
+    display: none;
+  }
+
+  .auth-form-panel {
+    min-height: 100vh;
+    padding: 1.5rem 1.25rem;
+    align-items: center;
+  }
+
+  .auth-mobile-header {
+    display: flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .auth-card {
+    padding: 1.65rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .demo-account-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-mobile-header .brand-tagline {
+    display: none;
+  }
+}

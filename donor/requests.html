@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Review, approve, reject, and complete incoming NGO food pickup requests on MealMitra."
+  />
+  <title>Incoming Requests — MealMitra Donor Workspace</title>
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Brand Tokens + Dedicated Dashboard Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/mealmitra-logo.svg" />
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#dashboardMain">Skip to incoming requests</a>
+
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         DONOR SIDEBAR NAVIGATION
+         =================================================================== -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Donor Sidebar Navigation">
+      <div class="sidebar-brand-row">
+        <a href="../index.html" class="brand brand-footer" aria-label="MealMitra Home">
+          <img
+            src="../assets/icons/mealmitra-logo.svg"
+            alt="MealMitra Logo"
+            class="brand-icon"
+            width="38"
+            height="38"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Meal<span>Mitra</span></span>
+            <span class="brand-tagline">Donor Workspace</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close navigation sidebar"
+        >
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="sidebar-section-label">Menu</p>
+      <nav class="sidebar-nav" aria-label="Donor Dashboard Links">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="add-donation.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8.2v7.6M8.2 12h7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Add Donation</span>
+        </a>
+
+        <a href="my-donations.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>My Donations</span>
+        </a>
+
+        <a href="requests.html" class="sidebar-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-5 3.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 9.5h6M9 12.8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Requests</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back to Website</span>
+        </a>
+
+        <button type="button" class="sidebar-link sidebar-logout" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 16l4-4-4-4M19 12H9M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- ===================================================================
+         MAIN CONTENT AREA
+         =================================================================== -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open navigation sidebar"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="topbar-greeting">
+            <h1 class="topbar-title">Incoming Requests</h1>
+            <p class="topbar-subtitle">Approve, reject, or confirm completed NGO pickups for your donations.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="dashboard.html" class="topbar-back-link">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.833 10H4.167m0 0L9.167 5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Dashboard</span>
+          </a>
+
+          <div class="profile-chip" aria-label="Logged-in donor profile">
+            <span class="profile-avatar" id="profileInitials" aria-hidden="true">DN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="profileName">Demo Donor</span>
+              <span class="profile-role" id="profileRole">Donor</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main id="dashboardMain" class="dashboard-content">
+        <!-- Action Feedback Alert -->
+        <div id="donorReqAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <div class="overview-intro">
+          <div>
+            <h2 class="overview-heading">Manage NGO Pickup Requests</h2>
+            <p class="panel-subtext">
+              Showing incoming requests strictly for <strong id="donorReqOwnerEmail">—</strong>.
+            </p>
+          </div>
+          <span class="demo-notice" role="note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 9v4.5M10 6.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Changes sync live with NGO My Requests
+          </span>
+        </div>
+
+        <!-- 4 Dynamic KPI Cards -->
+        <section class="kpi-grid" aria-label="Incoming Request Statistics">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Requests</span>
+              <span class="kpi-icon kpi-icon-forest" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-5 3.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value" id="drStatTotal">0</p>
+            <p class="kpi-foot">All requests on your listings</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Pending Requests</span>
+              <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value" id="drStatPending">0</p>
+            <p class="kpi-foot">Awaiting your decision</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Approved Requests</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3c4.97 0 9 4.03 9 9s-4.03 9-9 9-9-4.03-9-9 4.03-9 9-9Z" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m8.5 12.2 2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value" id="drStatApproved">0</p>
+            <p class="kpi-foot">Ready for NGO collection</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Completed Requests</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 20s-7-4.4-7-9.8A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.2C19 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="kpi-value" id="drStatCompleted">0</p>
+            <p class="kpi-foot">Picked up &amp; confirmed</p>
+          </article>
+        </section>
+
+        <!-- Search, Status Filters & Incoming Requests Listings -->
+        <section class="table-card" aria-labelledby="donorRequestsHeading">
+          <div class="toolbar-panel">
+            <div class="toolbar-top-row">
+              <div class="search-field">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <label for="donorReqSearch" class="sr-only">Search by food name, NGO name, or request ID</label>
+                <input
+                  type="search"
+                  id="donorReqSearch"
+                  class="search-input"
+                  placeholder="Search food, NGO name, or request ID..."
+                />
+              </div>
+
+              <div class="toolbar-controls">
+                <p class="result-count" id="donorReqCount">Showing 0 requests</p>
+                <button type="button" id="donorReqClearBtn" class="btn btn-outline btn-sm">Clear Filters</button>
+              </div>
+            </div>
+
+            <div class="toolbar-bottom-row">
+              <div class="table-filters" role="tablist" aria-label="Filter incoming requests by status">
+                <button type="button" class="table-filter-btn active" data-dr-filter="All" role="tab" aria-selected="true">All</button>
+                <button type="button" class="table-filter-btn" data-dr-filter="Pending" role="tab" aria-selected="false">Pending</button>
+                <button type="button" class="table-filter-btn" data-dr-filter="Approved" role="tab" aria-selected="false">Approved</button>
+                <button type="button" class="table-filter-btn" data-dr-filter="Rejected" role="tab" aria-selected="false">Rejected</button>
+                <button type="button" class="table-filter-btn" data-dr-filter="Completed" role="tab" aria-selected="false">Completed</button>
+                <button type="button" class="table-filter-btn" data-dr-filter="Cancelled" role="tab" aria-selected="false">Cancelled</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="donorRequestsHeading" class="sr-only">Incoming NGO Food Requests</h2>
+
+          <!-- Desktop Table -->
+          <div class="table-scroll desktop-listings-view" id="donorReqTableWrap">
+            <table class="data-table data-table-wide">
+              <thead>
+                <tr>
+                  <th scope="col">Request ID</th>
+                  <th scope="col">Food Name</th>
+                  <th scope="col">NGO Partner</th>
+                  <th scope="col">Qty Requested</th>
+                  <th scope="col">Request Date</th>
+                  <th scope="col">Coordination Note</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="donorReqTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Stacked Cards -->
+          <div class="mobile-listings-view" id="donorReqCardsWrap"></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="donorReqEmpty" hidden>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-5 3.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3 id="donorReqEmptyTitle">No incoming requests yet</h3>
+            <p id="donorReqEmptyText">When NGOs request pickup for your surplus food listings, they will appear here.</p>
+            <div class="empty-actions">
+              <a href="add-donation.html" id="donorReqEmptyAddBtn" class="btn btn-primary">Add New Donation</a>
+              <button type="button" id="donorReqEmptyClearBtn" class="btn btn-outline" hidden>Clear Filters</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dashboard-footer">
+        <p>&copy; <span id="dashYear">2026</span> MealMitra. Demo donor workspace using localStorage.</p>
+        <p>Save Food. Share Happiness.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       REQUEST DETAILS MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="drDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="drdTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" data-close-dr-modal="drDetailModal" aria-label="Close request details">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-body">
+        <p class="section-eyebrow">Incoming Request</p>
+        <div class="modal-title-row">
+          <h3 id="drdTitle" class="modal-title">Food Name</h3>
+          <span class="status-pill badge-requested" id="drdStatus">Pending</span>
+        </div>
+
+        <p class="modal-disclaimer">
+          Request ID: <strong id="drdId">—</strong> &middot; Donation ID: <strong id="drdDonationId">—</strong>
+        </p>
+
+        <dl class="modal-details-list">
+          <div>
+            <dt>NGO Organization</dt>
+            <dd id="drdNgoName">—</dd>
+          </div>
+          <div>
+            <dt>NGO Contact</dt>
+            <dd id="drdNgoContact">—</dd>
+          </div>
+          <div>
+            <dt>Requested Quantity</dt>
+            <dd id="drdQuantity">—</dd>
+          </div>
+          <div>
+            <dt>Request Date</dt>
+            <dd id="drdDate">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Location</dt>
+            <dd id="drdLocation">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Window</dt>
+            <dd id="drdWindow">—</dd>
+          </div>
+        </dl>
+
+        <div class="detail-text-block">
+          <h4>NGO Coordination Note</h4>
+          <p id="drdNotes">—</p>
+        </div>
+
+        <div class="detail-text-block" id="drdResponseBlock" hidden>
+          <h4>Your Response Note</h4>
+          <p id="drdResponseNote">—</p>
+        </div>
+
+        <div class="modal-actions" id="drdActionRow">
+          <button type="button" id="drdApproveBtn" class="btn btn-primary" hidden>Approve</button>
+          <button type="button" id="drdRejectBtn" class="btn btn-danger" hidden>Reject</button>
+          <button type="button" id="drdCompleteBtn" class="btn btn-primary" hidden>Mark Completed</button>
+          <button type="button" class="btn btn-outline" data-close-dr-modal="drDetailModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STATUS ACTION CONFIRMATION MODAL (Approve / Reject / Complete)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="drActionModal" hidden role="dialog" aria-modal="true" aria-labelledby="draTitle">
+    <div class="modal-card modal-card-compact">
+      <button type="button" class="modal-close" data-close-dr-modal="drActionModal" aria-label="Close confirmation dialog">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-body">
+        <p class="section-eyebrow" id="draEyebrow">Confirm Action</p>
+        <h3 id="draTitle" class="modal-title">Update Request Status</h3>
+        <p class="modal-notes" id="draSummary">—</p>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="draNoteInput" class="form-label">Optional Response Note for NGO</label>
+          <textarea
+            id="draNoteInput"
+            class="form-control form-textarea"
+            rows="3"
+            placeholder="e.g., Pickup ready at the side counter from 6:30 PM..."
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="draConfirmBtn" class="btn btn-primary">Confirm</button>
+          <button type="button" class="btn btn-outline" data-close-dr-modal="drActionModal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (auth -> data -> donor controller) -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/donor.js"></script>
+</body>
+</html>

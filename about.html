@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Learn about MealMitra's mission to make every meal matter by connecting surplus food donors with local NGOs. Save Food. Share Happiness."
+  />
+  <title>About Us — MealMitra</title>
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mealmitra-logo.svg" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       NAVIGATION BAR
+       ===================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="MealMitra Home">
+        <img
+          src="assets/icons/mealmitra-logo.svg"
+          alt="MealMitra Logo"
+          class="brand-icon"
+          width="38"
+          height="38"
+        />
+        <span class="brand-text">
+          <span class="brand-name">Meal<span>Mitra</span></span>
+          <span class="brand-tagline">Save Food. Share Happiness.</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active" aria-current="page">About Us</a>
+        <a href="how-it-works.html" class="nav-link">How It Works</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="signup.html" class="btn btn-primary">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="index.html" class="mobile-nav-link">Home</a>
+          <a href="about.html" class="mobile-nav-link active" aria-current="page">About Us</a>
+          <a href="how-it-works.html" class="mobile-nav-link">How It Works</a>
+          <a href="contact.html" class="mobile-nav-link">Contact</a>
+        </nav>
+        <div class="mobile-nav-actions">
+          <a href="login.html" class="btn btn-outline btn-block">Login</a>
+          <a href="signup.html" class="btn btn-primary btn-block">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         1. PAGE HERO SECTION
+         =================================================================== -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div class="page-hero-content reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>About MealMitra</span>
+          </div>
+          <h1 class="page-hero-title">Making Every Meal Matter</h1>
+          <p class="page-hero-description">
+            MealMitra is a community-driven food waste reduction and rescue platform
+            built to turn surplus edible food into shared nourishment. We connect
+            everyday food donors with local NGOs so good meals reach people — never landfills.
+          </p>
+          <div class="hero-cta-group">
+            <a href="how-it-works.html" class="btn btn-primary btn-lg">
+              See How It Works
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Get in Touch</a>
+          </div>
+        </div>
+
+        <figure class="page-hero-media reveal reveal-delay">
+          <img
+            src="assets/images/hero-food-sharing.jpg"
+            alt="Community volunteers sharing food and refreshments at a neighborhood distribution table"
+            width="1000"
+            height="667"
+          />
+          <figcaption class="media-caption">
+            Building respectful, direct connections between food donors and local relief teams.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. ABOUT MEALMITRA
+         =================================================================== -->
+    <section class="section surface-white" aria-labelledby="about-story-heading">
+      <div class="container about-story-grid">
+        <div class="reveal">
+          <p class="section-eyebrow">Who We Are</p>
+          <h2 id="about-story-heading" class="section-title">
+            A Practical Bridge Between Abundance and Need
+          </h2>
+        </div>
+
+        <div class="about-story-copy reveal reveal-delay">
+          <p>
+            The word <strong>Mitra</strong> means <em>friend</em>. MealMitra was conceived
+            as a dependable digital companion for restaurants, hotels, bakeries, caterers,
+            event organizers, and caring individuals who want their excess edible food to
+            do genuine good.
+          </p>
+          <p>
+            By replacing scattered phone calls and last-minute confusion with a clean,
+            structured platform, MealMitra helps donors share pickup-ready food details
+            and enables local NGOs to discover, request, and collect meals while they
+            are still fresh and safe.
+          </p>
+          <div class="story-highlights">
+            <div class="story-highlight">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v18M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Simple listings for busy kitchens</span>
+            </div>
+            <div class="story-highlight">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Clear, dignified food handoffs</span>
+            </div>
+            <div class="story-highlight">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Coordinated pickup windows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. THE PROBLEM & 4. OUR SOLUTION
+         =================================================================== -->
+    <section class="section" aria-labelledby="problem-solution-heading">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="section-eyebrow">Why This Matters</p>
+          <h2 id="problem-solution-heading" class="section-title">
+            Closing the Gap Between Surplus Food and Empty Plates
+          </h2>
+          <p class="section-subtitle">
+            Food waste isn’t just an environmental issue — it’s a coordination challenge
+            that communities can solve together.
+          </p>
+        </div>
+
+        <div class="contrast-grid">
+          <!-- The Problem -->
+          <article class="contrast-card contrast-problem reveal">
+            <div class="contrast-badge badge-neutral">The Problem</div>
+            <h3 class="contrast-title">Wholesome Food Goes Unshared Every Day</h3>
+            <p class="contrast-text">
+              Across hotels, restaurants, bakeries, weddings, and household kitchens,
+              freshly prepared edible food is frequently left over at the end of service.
+              Without an organized way to notify nearby relief groups in time, nutritious
+              meals expire and end up in landfills — increasing methane emissions while
+              neighboring families face food insecurity.
+            </p>
+            <ul class="contrast-list">
+              <li>Donors often don’t know which nearby NGO can accept food immediately.</li>
+              <li>Unstructured phone chains waste valuable time while food loses freshness.</li>
+              <li>Communities in need miss out on reliable, dignified meal support.</li>
+            </ul>
+          </article>
+
+          <!-- Our Solution -->
+          <article class="contrast-card contrast-solution reveal reveal-delay">
+            <div class="contrast-badge badge-light">Our Solution</div>
+            <h3 class="contrast-title">One Clear Hub for Donors &amp; NGOs</h3>
+            <p class="contrast-text">
+              MealMitra streamlines food rescue from end to end. Donors post available
+              surplus meals with accurate quantities, categories, pickup windows, and
+              safety notes. Local NGOs browse listings in real time, request suitable
+              batches, coordinate pickup smoothly, and confirm safe delivery.
+            </p>
+            <ul class="contrast-list">
+              <li>Structured donation listings keep pickup timing and storage clear.</li>
+              <li>NGOs quickly filter food batches that match their community’s needs.</li>
+              <li>Transparent status tracking builds lasting trust between partners.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. MISSION AND VISION
+         =================================================================== -->
+    <section class="section surface-tint" aria-labelledby="mission-vision-heading">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="section-eyebrow">Our Direction</p>
+          <h2 id="mission-vision-heading" class="section-title">Mission &amp; Vision</h2>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv-card reveal">
+            <div class="mv-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <p class="mv-label">Our Mission</p>
+            <h3 class="mv-title">Turn Surplus Into Shared Strength</h3>
+            <p class="mv-text">
+              To make surplus food sharing effortless, safe, and commonplace by equipping
+              food businesses, households, and local NGOs with an approachable platform
+              that rescues edible meals before they go to waste.
+            </p>
+          </article>
+
+          <article class="mv-card mv-card-dark reveal reveal-delay">
+            <div class="mv-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M2.5 12s3.8-6.5 9.5-6.5S21.5 12 21.5 12s-3.8 6.5-9.5 6.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <p class="mv-label">Our Vision</p>
+            <h3 class="mv-title">Cities Where Good Food Feeds People</h3>
+            <p class="mv-text">
+              A sustainable future where zero wholesome meals are discarded while neighbors
+              go hungry — powered by connected local communities that value food, dignity,
+              and environmental care.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CORE VALUES
+         =================================================================== -->
+    <section class="section" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="section-eyebrow">What Guides Us</p>
+          <h2 id="values-heading" class="section-title">Our Core Values</h2>
+          <p class="section-subtitle">
+            Every workflow, message, and feature in MealMitra is shaped by four simple principles.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card reveal">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 20s-7-4.4-7-9.8A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.2C19 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="value-title">Compassion</h3>
+            <p class="value-text">
+              We treat every meal recipient with dignity and ensure shared food is fresh,
+              respectful, and thoughtfully handled.
+            </p>
+          </article>
+
+          <article class="value-card reveal reveal-delay">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 19.5C6.5 10 12.5 5 20 4c-.6 7.5-5.6 13.5-15.5 15.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M4.5 19.5 13 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-title">Sustainability</h3>
+            <p class="value-text">
+              Reducing edible food waste protects soil, water, and climate by honoring
+              the resources invested in every harvest.
+            </p>
+          </article>
+
+          <article class="value-card reveal reveal-delay-2">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="16.5" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M3.5 19.5a5.5 5.5 0 0 1 11 0M14.5 19.5a4.5 4.5 0 0 1 6-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="value-title">Community</h3>
+            <p class="value-text">
+              Lasting impact happens locally — when neighboring kitchens, volunteers,
+              and NGOs collaborate with shared purpose.
+            </p>
+          </article>
+
+          <article class="value-card reveal reveal-delay-3">
+            <div class="value-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3 4.5 6.2V11c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10V6.2L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m8.8 12 2.2 2.2 4.3-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="value-title">Transparency</h3>
+            <p class="value-text">
+              Clear quantities, honest freshness details, and straightforward handoff
+              tracking foster trust at every step.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. CALL TO ACTION
+         =================================================================== -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <svg class="cta-decor" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+            <circle cx="260" cy="40" r="140" stroke="rgba(216,243,220,0.16)" stroke-width="2"/>
+            <circle cx="260" cy="40" r="92" stroke="rgba(216,243,220,0.12)" stroke-width="2"/>
+            <path d="M190 220C215 150 260 110 315 102" stroke="rgba(216,243,220,0.16)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+
+          <div class="cta-content">
+            <p class="section-eyebrow eyebrow-light">Be Part of the Solution</p>
+            <h2 class="cta-title">Ready to Make Every Meal Count?</h2>
+            <p class="cta-subtitle">
+              Join MealMitra as a food donor or partner NGO and help build a more
+              caring, waste-free neighborhood.
+            </p>
+            <div class="cta-actions">
+              <a href="signup.html" class="btn btn-cream btn-lg">Become a Donor</a>
+              <a href="signup.html" class="btn btn-outline-light btn-lg">Join as NGO</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand brand-footer" aria-label="MealMitra Home">
+            <img
+              src="assets/icons/mealmitra-logo.svg"
+              alt="MealMitra Logo"
+              class="brand-icon"
+              width="38"
+              height="38"
+            />
+            <span class="brand-text">
+              <span class="brand-name">Meal<span>Mitra</span></span>
+              <span class="brand-tagline">Save Food. Share Happiness.</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            A community-focused food waste reduction and rescue platform connecting
+            food donors with local NGOs so wholesome meals reach those who need them.
+          </p>
+          <div class="social-links" aria-label="Social Media">
+            <a href="#" class="social-link" aria-label="MealMitra on Instagram">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                <circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="MealMitra on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M8 10v7M8 7v.01M12 17v-7M12 13a3 3 0 0 1 6 0v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="MealMitra on X">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 4l14 16M19 4L5 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="MealMitra on YouTube">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Get Involved</h3>
+          <ul class="footer-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Create Account</a></li>
+            <li><a href="login.html">Donate Food</a></li>
+            <li><a href="login.html">Find Food</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact (Demo)</h3>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m3 5.5 7 5 7-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>support@mealmitra.example</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 3.5h3l1.5 3.8-2 1.4a11 11 0 0 0 4.3 4.3l1.4-2 3.8 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14.5 14.5 0 0 1 3 5.1 1.5 1.5 0 0 1 4.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>+91 00000 00000</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 17s5.5-4.3 5.5-8.5a5.5 5.5 0 1 0-11 0C4.5 12.7 10 17 10 17Z" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="10" cy="8.5" r="1.8" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>12 Green Lane, Bengaluru (Demo Placeholder)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> MealMitra. All rights reserved. Illustrative frontend demonstration.</p>
+        <p class="footer-tagline-bottom">Save Food. Share Happiness.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

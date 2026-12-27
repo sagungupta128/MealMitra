@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Log in to your MealMitra Donor or NGO demo account. Save Food. Share Happiness."
+  />
+  <title>Login — MealMitra</title>
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/mealmitra-logo.svg" />
+</head>
+<body class="auth-body">
+  <a class="skip-link" href="#loginForm">Skip to login form</a>
+
+  <main class="auth-shell">
+    <!-- Left Brand Showcase Panel -->
+    <aside class="auth-brand-panel" aria-label="MealMitra Platform Overview">
+      <div class="auth-brand-top">
+        <a href="index.html" class="brand brand-footer" aria-label="MealMitra Home">
+          <img
+            src="assets/icons/mealmitra-logo.svg"
+            alt="MealMitra Logo"
+            class="brand-icon"
+            width="40"
+            height="40"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Meal<span>Mitra</span></span>
+            <span class="brand-tagline">Save Food. Share Happiness.</span>
+          </span>
+        </a>
+
+        <a href="index.html" class="auth-back-link">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.833 10H4.167m0 0L9.167 5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Back to Home
+        </a>
+      </div>
+
+      <div class="auth-showcase-content">
+        <p class="section-eyebrow eyebrow-light">Food Waste Reduction &amp; Rescue</p>
+        <h1 class="auth-showcase-title">Good food belongs on plates, not in landfills.</h1>
+        <p class="auth-showcase-text">
+          Sign in to share surplus edible meals or coordinate local pickups with
+          community NGOs through your dedicated MealMitra dashboard.
+        </p>
+
+        <figure class="auth-showcase-media">
+          <img
+            src="assets/images/hero-food-sharing.jpg"
+            alt="Smiling volunteers sharing food and refreshments with a community member"
+            width="1000"
+            height="667"
+          />
+        </figure>
+      </div>
+
+      <p class="auth-panel-footnote">
+        Frontend demonstration only — accounts use browser localStorage and passwords are never stored.
+      </p>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <section class="auth-form-panel" aria-labelledby="loginHeading">
+      <div class="auth-card">
+        <!-- Mobile Header Bar -->
+        <div class="auth-mobile-header">
+          <a href="index.html" class="brand" aria-label="MealMitra Home">
+            <img
+              src="assets/icons/mealmitra-logo.svg"
+              alt="MealMitra Logo"
+              class="brand-icon"
+              width="36"
+              height="36"
+            />
+            <span class="brand-text">
+              <span class="brand-name">Meal<span>Mitra</span></span>
+              <span class="brand-tagline">Save Food. Share Happiness.</span>
+            </span>
+          </a>
+          <a href="index.html" class="auth-mobile-back">Home</a>
+        </div>
+
+        <div class="auth-card-header">
+          <h2 id="loginHeading" class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">
+            Log in to access your Donor or NGO demo dashboard.
+          </p>
+        </div>
+
+        <!-- Optional Active Session Banner -->
+        <div id="activeSessionBanner" class="session-banner" hidden>
+          <p id="activeSessionText"></p>
+          <div class="session-banner-actions">
+            <a id="activeSessionLink" href="donor/dashboard.html" class="inline-link">Go to Dashboard</a>
+            <button type="button" id="activeSessionLogout" class="session-logout-btn">Log out</button>
+          </div>
+        </div>
+
+        <!-- Clearly Labelled Demo Accounts -->
+        <div class="demo-credentials-box" aria-label="Demo Login Accounts">
+          <div class="demo-box-header">
+            <span class="demo-badge-inline">Demo Mode</span>
+            <span class="demo-box-hint">Click to quick-fill a demo account</span>
+          </div>
+          <div class="demo-account-buttons">
+            <button type="button" class="demo-account-btn" data-demo-role="donor">
+              <span class="demo-account-role">Donor Demo</span>
+              <span class="demo-account-email">donor@mealmitra.example</span>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-role="ngo">
+              <span class="demo-account-role">NGO Demo</span>
+              <span class="demo-account-email">ngo@mealmitra.example</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Validation / Status Banner -->
+        <div id="loginAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <!-- Role Selection -->
+          <fieldset class="role-fieldset">
+            <legend class="form-label">Select Your Role <span class="required-mark" aria-hidden="true">*</span></legend>
+            <div class="role-selector">
+              <label class="role-option">
+                <input type="radio" name="role" value="donor" checked />
+                <span class="role-card">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 13h16a8 8 0 0 1-16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M8 9.5C8.5 7.5 10.2 6 12.2 6c1.5 0 2.8.8 3.6 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="role-label">Donor</span>
+                </span>
+              </label>
+
+              <label class="role-option">
+                <input type="radio" name="role" value="ngo" />
+                <span class="role-card">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 20s-7-4.4-7-9.8A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.2C19 15.6 12 20 12 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="role-label">NGO</span>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="loginRoleError" hidden></p>
+          </fieldset>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="form-control"
+              placeholder="donor@mealmitra.example"
+              autocomplete="email"
+              required
+              aria-describedby="loginEmailError"
+            />
+            <p class="field-error" id="loginEmailError" hidden></p>
+          </div>
+
+          <!-- Password Field with Show/Hide Button -->
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-control has-toggle"
+                placeholder="Enter any 8+ character demo password"
+                autocomplete="current-password"
+                required
+                aria-describedby="loginPasswordError loginPasswordHint"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="loginPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M2.5 12s3.8-6.5 9.5-6.5S21.5 12 21.5 12s-3.8 6.5-9.5 6.5S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 3l18 18M10.6 10.6a2.8 2.8 0 0 0 2.8 2.8M6.7 6.7C4.2 8.4 2.5 12 2.5 12s3.8 6.5 9.5 6.5c1.9 0 3.6-.6 5-1.5M9.9 5.7A9.7 9.7 0 0 1 12 5.5c5.7 0 9.5 6.5 9.5 6.5a16.4 16.4 0 0 1-2.5 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="toggle-text">Show</span>
+              </button>
+            </div>
+            <p class="field-hint" id="loginPasswordHint">
+              Demo notice: passwords are validated locally and never stored.
+            </p>
+            <p class="field-error" id="loginPasswordError" hidden></p>
+          </div>
+
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-lg btn-block">
+            Login
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-card-footer">
+          <p>Don’t have an account? <a href="signup.html" class="inline-link">Create an account</a></p>
+          <p class="auth-home-link"><a href="index.html">← Return to MealMitra Homepage</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

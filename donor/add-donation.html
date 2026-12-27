@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Add a new surplus food donation listing on MealMitra with safety details, quantity, pickup window, and optional image preview."
+  />
+  <title>Add Donation — MealMitra Donor Dashboard</title>
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Brand Tokens + Dedicated Dashboard Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/mealmitra-logo.svg" />
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#addDonationForm">Skip to donation form</a>
+
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION (Reused from Donor Dashboard)
+         =================================================================== -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Donor Sidebar Navigation">
+      <div class="sidebar-brand-row">
+        <a href="../index.html" class="brand brand-footer" aria-label="MealMitra Home">
+          <img
+            src="../assets/icons/mealmitra-logo.svg"
+            alt="MealMitra Logo"
+            class="brand-icon"
+            width="38"
+            height="38"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Meal<span>Mitra</span></span>
+            <span class="brand-tagline">Donor Workspace</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close navigation sidebar"
+        >
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="sidebar-section-label">Menu</p>
+      <nav class="sidebar-nav" aria-label="Donor Dashboard Links">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="add-donation.html" class="sidebar-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8.2v7.6M8.2 12h7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Add Donation</span>
+        </a>
+
+        <a href="my-donations.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>My Donations</span>
+        </a>
+
+        <a href="requests.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-5 3.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 9.5h6M9 12.8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Requests</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back to Website</span>
+        </a>
+
+        <button type="button" class="sidebar-link sidebar-logout" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 16l4-4-4-4M19 12H9M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- ===================================================================
+         MAIN CONTENT AREA
+         =================================================================== -->
+    <div class="dashboard-main">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open navigation sidebar"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="topbar-greeting">
+            <h1 class="topbar-title">Add New Donation</h1>
+            <p class="topbar-subtitle">Share clear surplus food details so nearby NGOs can arrange timely pickup.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="dashboard.html" class="topbar-back-link">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.833 10H4.167m0 0L9.167 5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Dashboard</span>
+          </a>
+
+          <!-- Logged-in Donor Profile -->
+          <div class="profile-chip" aria-label="Logged-in user profile">
+            <span class="profile-avatar" id="profileInitials" aria-hidden="true">DN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="profileName">Demo Donor</span>
+              <span class="profile-role" id="profileRole">Donor</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Form Container -->
+      <main id="dashboardMain" class="dashboard-content">
+        <div class="overview-intro">
+          <div>
+            <p class="section-eyebrow">New Listing</p>
+            <h2 class="overview-heading">Share Surplus Food Safely</h2>
+          </div>
+          <span class="demo-notice" role="note">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 9v4.5M10 6.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            Saved locally to demo localStorage only
+          </span>
+        </div>
+
+        <!-- Global Form Alert -->
+        <div id="donationFormAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <!-- Success Confirmation Card (shown after posting) -->
+        <section id="donationSuccessCard" class="donation-success-panel" hidden aria-live="polite">
+          <div class="success-icon-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="success-title">Donation Posted Successfully!</h3>
+          <p class="success-text">
+            Your demo listing has been added to <code>mealmitra_donations</code> with status
+            <strong>Available</strong> and will now appear on your dashboard.
+          </p>
+
+          <dl class="confirm-summary confirm-summary-4">
+            <div>
+              <dt>Listing ID</dt>
+              <dd id="postedId">—</dd>
+            </div>
+            <div>
+              <dt>Food Name</dt>
+              <dd id="postedName">—</dd>
+            </div>
+            <div>
+              <dt>Quantity</dt>
+              <dd id="postedQty">—</dd>
+            </div>
+            <div>
+              <dt>Pickup Window</dt>
+              <dd id="postedWindow">—</dd>
+            </div>
+          </dl>
+
+          <p class="redirect-countdown" id="redirectCountdown">
+            Redirecting to your Donor Dashboard in 3 seconds...
+          </p>
+
+          <div class="success-actions">
+            <a href="dashboard.html" class="btn btn-primary btn-lg">Go to Dashboard Now</a>
+            <button type="button" id="postAnotherBtn" class="btn btn-outline btn-lg">Post Another Donation</button>
+          </div>
+        </section>
+
+        <!-- Donation Form Layout -->
+        <form id="addDonationForm" class="donation-form-layout" novalidate>
+          <!-- Main Multi-Section Form Column -->
+          <div class="form-sections-col">
+            <!-- Section A: Food Information -->
+            <section class="form-section-card" aria-labelledby="sectionFoodHeading">
+              <div class="form-section-header">
+                <span class="section-step-badge" aria-hidden="true">A</span>
+                <div>
+                  <h3 id="sectionFoodHeading" class="form-section-title">Food Information</h3>
+                  <p class="form-section-subtitle">Tell NGOs what food is available and how much can be shared.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="foodName" class="form-label">Food Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="foodName"
+                    name="foodName"
+                    class="form-control"
+                    placeholder="e.g., Fresh Vegetable Pulao Trays"
+                    required
+                    aria-describedby="foodNameError"
+                  />
+                  <p class="field-error" id="foodNameError" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="foodCategory" class="form-label">Food Category <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select
+                    id="foodCategory"
+                    name="foodCategory"
+                    class="form-control"
+                    required
+                    aria-describedby="foodCategoryError"
+                  >
+                    <option value="">Select category</option>
+                    <option value="Cooked Meals">Cooked Meals</option>
+                    <option value="Bakery">Bakery</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Packaged Food">Packaged Food</option>
+                    <option value="Dairy">Dairy</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p class="field-error" id="foodCategoryError" hidden></p>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="foodDescription" class="form-label">Food Description <span class="required-mark" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="foodDescription"
+                    name="foodDescription"
+                    class="form-control form-textarea"
+                    rows="3"
+                    placeholder="Include key ingredients, dietary info (veg/non-veg), allergens, or packaging type..."
+                    required
+                    aria-describedby="foodDescriptionError"
+                  ></textarea>
+                  <p class="field-error" id="foodDescriptionError" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="quantity" class="form-label">Quantity <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    class="form-control"
+                    placeholder="e.g., 25"
+                    min="0.1"
+                    step="any"
+                    required
+                    aria-describedby="quantityError"
+                  />
+                  <p class="field-error" id="quantityError" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="quantityUnit" class="form-label">Quantity Unit <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select
+                    id="quantityUnit"
+                    name="quantityUnit"
+                    class="form-control"
+                    required
+                    aria-describedby="quantityUnitError"
+                  >
+                    <option value="">Select unit</option>
+                    <option value="Meals">Meals</option>
+                    <option value="Kg">Kg</option>
+                    <option value="Packets">Packets</option>
+                    <option value="Boxes">Boxes</option>
+                  </select>
+                  <p class="field-error" id="quantityUnitError" hidden></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section B: Food Safety Information -->
+            <section class="form-section-card" aria-labelledby="sectionSafetyHeading">
+              <div class="form-section-header">
+                <span class="section-step-badge" aria-hidden="true">B</span>
+                <div>
+                  <h3 id="sectionSafetyHeading" class="form-section-title">Food Safety Information</h3>
+                  <p class="form-section-subtitle">Help partner NGOs distribute meals safely and within freshness windows.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="preparationDate" class="form-label">Preparation Date <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="date"
+                    id="preparationDate"
+                    name="preparationDate"
+                    class="form-control"
+                    required
+                    aria-describedby="preparationDateError"
+                  />
+                  <p class="field-error" id="preparationDateError" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="expiryDate" class="form-label">Expiry Date <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="date"
+                    id="expiryDate"
+                    name="expiryDate"
+                    class="form-control"
+                    required
+                    aria-describedby="expiryDateError"
+                  />
+                  <p class="field-error" id="expiryDateError" hidden></p>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="storageInstructions" class="form-label">Storage Instructions <span class="required-mark" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="storageInstructions"
+                    name="storageInstructions"
+                    class="form-control form-textarea"
+                    rows="2"
+                    placeholder="e.g., Keep covered in warm containers; serve within 3 hours or refrigerate below 5°C."
+                    required
+                    aria-describedby="storageInstructionsError"
+                  ></textarea>
+                  <p class="field-error" id="storageInstructionsError" hidden></p>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <div class="safety-confirm-box">
+                    <label class="checkbox-label" for="safetyConfirm">
+                      <input
+                        type="checkbox"
+                        id="safetyConfirm"
+                        name="safetyConfirm"
+                        required
+                        aria-describedby="safetyConfirmError"
+                      />
+                      <span>
+                        <strong>Food safety confirmation:</strong> I confirm that this food is safe,
+                        hygienically prepared, and suitable for consumption.
+                      </span>
+                    </label>
+                    <p class="field-error" id="safetyConfirmError" hidden></p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section C: Pickup Information -->
+            <section class="form-section-card" aria-labelledby="sectionPickupHeading">
+              <div class="form-section-header">
+                <span class="section-step-badge" aria-hidden="true">C</span>
+                <div>
+                  <h3 id="sectionPickupHeading" class="form-section-title">Pickup Information</h3>
+                  <p class="form-section-subtitle">Provide clear address, timing, and contact details for smooth collection.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group form-group-full">
+                  <label for="pickupLocation" class="form-label">Pickup Location <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="pickupLocation"
+                    name="pickupLocation"
+                    class="form-control"
+                    placeholder="e.g., 12 Green Lane, Indiranagar, Bengaluru"
+                    required
+                    aria-describedby="pickupLocationError"
+                  />
+                  <p class="field-error" id="pickupLocationError" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="pickupDate" class="form-label">Pickup Date <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="date"
+                    id="pickupDate"
+                    name="pickupDate"
+                    class="form-control"
+                    required
+                    aria-describedby="pickupDateError"
+                  />
+                  <p class="field-error" id="pickupDateError" hidden></p>
+                </div>
+
+                <div class="form-group form-time-pair">
+                  <div>
+                    <label for="pickupStartTime" class="form-label">Start Time <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                      type="time"
+                      id="pickupStartTime"
+                      name="pickupStartTime"
+                      class="form-control"
+                      required
+                      aria-describedby="pickupStartTimeError"
+                    />
+                    <p class="field-error" id="pickupStartTimeError" hidden></p>
+                  </div>
+
+                  <div>
+                    <label for="pickupEndTime" class="form-label">End Time <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                      type="time"
+                      id="pickupEndTime"
+                      name="pickupEndTime"
+                      class="form-control"
+                      required
+                      aria-describedby="pickupEndTimeError"
+                    />
+                    <p class="field-error" id="pickupEndTimeError" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactPerson" class="form-label">Contact Person Name <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="contactPerson"
+                    name="contactPerson"
+                    class="form-control"
+                    placeholder="e.g., Rohan Mehta"
+                    required
+                    aria-describedby="contactPersonError"
+                  />
+                  <p class="field-error" id="contactPersonError" hidden></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactNumber" class="form-label">Contact Number <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    type="tel"
+                    id="contactNumber"
+                    name="contactNumber"
+                    class="form-control"
+                    placeholder="e.g., +91 98765 43210"
+                    required
+                    aria-describedby="contactNumberError"
+                  />
+                  <p class="field-error" id="contactNumberError" hidden></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Form Actions Bar -->
+            <div class="form-submit-bar">
+              <button type="submit" id="postDonationBtn" class="btn btn-primary btn-lg">
+                Post Donation
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="reset" id="resetDonationBtn" class="btn btn-outline btn-lg">Reset Form</button>
+              <a href="dashboard.html" class="btn btn-ghost btn-lg">Cancel</a>
+            </div>
+          </div>
+
+          <!-- Right Side Column: Optional Image Upload + Donor Info Card -->
+          <aside class="form-side-col" aria-label="Food Photo and Donor Guidelines">
+            <!-- Section D: Optional Food Image -->
+            <section class="form-section-card" aria-labelledby="sectionImageHeading">
+              <div class="form-section-header">
+                <span class="section-step-badge" aria-hidden="true">D</span>
+                <div>
+                  <h3 id="sectionImageHeading" class="form-section-title">Food Image</h3>
+                  <p class="form-section-subtitle">Optional local preview only — never uploaded.</p>
+                </div>
+              </div>
+
+              <div class="upload-zone" id="uploadZone">
+                <input
+                  type="file"
+                  id="foodImage"
+                  name="foodImage"
+                  class="upload-input"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  aria-describedby="foodImageError uploadHint"
+                />
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                  <span class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                      <circle cx="9" cy="10" r="1.6" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="m4.5 16.5 4.8-4.5 3.6 3.2 2.8-2.4 3.8 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <p class="upload-title">Click to choose a food photo</p>
+                  <p class="upload-hint" id="uploadHint">JPG, PNG, WebP, or GIF · Max 2 MB</p>
+                </div>
+
+                <div class="upload-preview-wrap" id="uploadPreviewWrap" hidden>
+                  <img src="" alt="Selected food donation preview" id="uploadPreviewImg" class="upload-preview-img" />
+                  <div class="upload-preview-meta">
+                    <span id="uploadFileName" class="upload-file-name"></span>
+                    <button type="button" id="removeImageBtn" class="remove-img-btn">Remove</button>
+                  </div>
+                </div>
+              </div>
+              <p class="field-error" id="foodImageError" hidden></p>
+              <p class="field-hint upload-disclaimer">
+                Demo privacy note: selected images stay strictly in your browser memory for preview and are not uploaded anywhere.
+              </p>
+            </section>
+
+            <!-- Posting As Card -->
+            <section class="donor-meta-card">
+              <p class="section-eyebrow eyebrow-light">Posting As</p>
+              <h3 class="donor-meta-name" id="postingDonorName">Demo Donor</h3>
+              <p class="donor-meta-email" id="postingDonorEmail">donor@mealmitra.example</p>
+              <div class="why-panel-divider" aria-hidden="true"></div>
+              <ul class="donor-tips-list">
+                <li>Initial status is automatically set to <strong>Available</strong>.</li>
+                <li>Existing demo donations are preserved safely.</li>
+                <li>Your new listing updates dashboard stats right away.</li>
+              </ul>
+            </section>
+          </aside>
+        </form>
+      </main>
+
+      <footer class="dashboard-footer">
+        <p>&copy; <span id="dashYear">2026</span> MealMitra. Demo donor portal using localStorage.</p>
+        <p>Save Food. Share Happiness.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Scripts (auth -> data -> donor controller) -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/donor.js"></script>
+</body>
+</html>

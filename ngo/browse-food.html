@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Browse available surplus food donations from local donors on MealMitra and submit pickup requests for your NGO."
+  />
+  <title>Browse Food — MealMitra NGO Workspace</title>
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Brand Tokens + Dedicated Dashboard Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/mealmitra-logo.svg" />
+</head>
+<body class="dashboard-body ngo-theme">
+  <a class="skip-link" href="#dashboardMain">Skip to available food listings</a>
+
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         NGO SIDEBAR NAVIGATION
+         =================================================================== -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="NGO Sidebar Navigation">
+      <div class="sidebar-brand-row">
+        <a href="../index.html" class="brand brand-footer" aria-label="MealMitra Home">
+          <img
+            src="../assets/icons/mealmitra-logo.svg"
+            alt="MealMitra Logo"
+            class="brand-icon"
+            width="38"
+            height="38"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Meal<span>Mitra</span></span>
+            <span class="brand-tagline">NGO Workspace</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close navigation sidebar"
+        >
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="sidebar-section-label">Menu</p>
+      <nav class="sidebar-nav" aria-label="NGO Dashboard Links">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="browse-food.html" class="sidebar-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Browse Food</span>
+        </a>
+
+        <a href="my-requests.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>My Requests</span>
+        </a>
+
+        <a href="profile.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M5 19.5a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>NGO Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back to Website</span>
+        </a>
+
+        <button type="button" class="sidebar-link sidebar-logout" id="ngoLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 16l4-4-4-4M19 12H9M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- ===================================================================
+         MAIN CONTENT AREA
+         =================================================================== -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open navigation sidebar"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="topbar-greeting">
+            <h1 class="topbar-title">Browse Food</h1>
+            <p class="topbar-subtitle">Find surplus food donations ready for local NGO pickup.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="dashboard.html" class="topbar-back-link">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.833 10H4.167m0 0L9.167 5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Dashboard</span>
+          </a>
+
+          <div class="profile-chip" aria-label="Logged-in NGO profile">
+            <span class="profile-avatar ngo-avatar" id="ngoProfileInitials" aria-hidden="true">NG</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="ngoProfileName">Demo NGO</span>
+              <span class="profile-role" id="ngoProfileRole">NGO</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main id="dashboardMain" class="dashboard-content">
+        <!-- Page Alert Banner -->
+        <div id="browseAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <!-- A. Page Header -->
+        <section class="browse-header">
+          <div>
+            <p class="section-eyebrow">Community Food Board</p>
+            <h2 class="overview-heading browse-heading">Discover Available Food</h2>
+            <p class="panel-subtext">
+              Find surplus food donations from local donors and help your community.
+            </p>
+          </div>
+          <div class="browse-count-badge" id="browseCountBadge" role="status">
+            0 available listings
+          </div>
+        </section>
+
+        <!-- B. Search and Filters Toolbar -->
+        <section class="table-card browse-toolbar-card" aria-label="Filter available food listings">
+          <div class="browse-filters-grid">
+            <div class="search-field">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+              <label for="browseNameSearch" class="sr-only">Search by food name</label>
+              <input
+                type="search"
+                id="browseNameSearch"
+                class="search-input"
+                placeholder="Search food name..."
+              />
+            </div>
+
+            <div class="search-field">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 17s5.5-4.3 5.5-8.5a5.5 5.5 0 1 0-11 0C4.5 12.7 10 17 10 17Z" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="10" cy="8.5" r="1.7" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <label for="browseLocationSearch" class="sr-only">Search by pickup location</label>
+              <input
+                type="search"
+                id="browseLocationSearch"
+                class="search-input"
+                placeholder="Search pickup location..."
+              />
+            </div>
+
+            <div class="filter-select-wrap">
+              <label for="browseCategoryFilter" class="sr-only">Filter by category</label>
+              <select id="browseCategoryFilter" class="sort-select filter-select-full">
+                <option value="All">All Categories</option>
+                <option value="Cooked Meals">Cooked Meals</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Packaged Food">Packaged Food</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="filter-select-wrap">
+              <label for="browseSort" class="sr-only">Sort food listings</label>
+              <select id="browseSort" class="sort-select filter-select-full">
+                <option value="newest">Newest First</option>
+                <option value="expiry">Expiry Date (Soonest First)</option>
+              </select>
+            </div>
+
+            <button type="button" id="browseClearBtn" class="btn btn-outline btn-sm">
+              Clear Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- C. Food Donation Cards Grid -->
+        <section aria-label="Available food donation cards">
+          <div class="browse-cards-grid" id="browseCardsGrid"></div>
+
+          <!-- Friendly Empty State -->
+          <div class="empty-state table-card" id="browseEmptyState" hidden>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3 id="browseEmptyTitle">No matching food listings</h3>
+            <p id="browseEmptyText">
+              Try broadening your search, changing the category, or clearing filters to view all available donations.
+            </p>
+            <button type="button" id="browseEmptyClearBtn" class="btn btn-primary">Clear Filters</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dashboard-footer">
+        <p>&copy; <span id="ngoDashYear">2026</span> MealMitra. Demo NGO workspace using localStorage.</p>
+        <p>Save Food. Share Happiness.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       D. DONATION DETAILS MODAL (Read-Only for NGOs)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="browseDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="bdTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" data-close-browse-modal="browseDetailModal" aria-label="Close food details">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-image-wrap">
+        <img src="" alt="" id="bdImage" class="modal-image" />
+        <span class="category-chip" id="bdCategory">Category</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-title-row">
+          <h3 id="bdTitle" class="modal-title">Food Name</h3>
+          <span class="status-pill badge-available" id="bdStatus">Available</span>
+        </div>
+
+        <p class="modal-disclaimer">
+          Donation ID: <strong id="bdId">—</strong> &middot; Read-only donor listing details.
+        </p>
+
+        <dl class="modal-details-list">
+          <div>
+            <dt>Quantity</dt>
+            <dd id="bdQuantity">—</dd>
+          </div>
+          <div>
+            <dt>Preparation Date</dt>
+            <dd id="bdPrepDate">—</dd>
+          </div>
+          <div>
+            <dt>Expiry Date</dt>
+            <dd id="bdExpiry">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Location</dt>
+            <dd id="bdLocation">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Date</dt>
+            <dd id="bdPickupDate">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Time</dt>
+            <dd id="bdPickupTime">—</dd>
+          </div>
+          <div>
+            <dt>Donor</dt>
+            <dd id="bdDonor">—</dd>
+          </div>
+          <div>
+            <dt>Contact Details</dt>
+            <dd id="bdContact">—</dd>
+          </div>
+        </dl>
+
+        <div class="detail-text-block">
+          <h4>Full Description</h4>
+          <p id="bdDescription">—</p>
+        </div>
+
+        <div class="detail-text-block">
+          <h4>Storage Instructions</h4>
+          <p id="bdStorage">—</p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="bdRequestBtn" class="btn btn-primary">Request Food</button>
+          <button type="button" class="btn btn-outline" data-close-browse-modal="browseDetailModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       E. REQUEST FOOD MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="requestFoodModal" hidden role="dialog" aria-modal="true" aria-labelledby="reqModalTitle">
+    <div class="modal-card modal-card-compact">
+      <button type="button" class="modal-close" data-close-browse-modal="requestFoodModal" aria-label="Close request modal">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-body">
+        <p class="section-eyebrow">Submit Pickup Request</p>
+        <h3 id="reqModalTitle" class="modal-title">Request Food</h3>
+
+        <div class="req-summary-box">
+          <p class="req-food-name" id="reqFoodName">—</p>
+          <p class="req-meta-line">
+            Available: <strong id="reqAvailableQty">—</strong> &middot;
+            Donor: <strong id="reqDonorName">—</strong>
+          </p>
+        </div>
+
+        <div id="requestFormAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <form id="requestFoodForm" class="edit-form" novalidate>
+          <input type="hidden" id="reqDonationId" />
+
+          <div class="form-group">
+            <label for="reqQuantityInput" class="form-label">
+              Requested Quantity (<span id="reqUnitLabel">Units</span>)
+              <span class="required-mark">*</span>
+            </label>
+            <input
+              type="number"
+              id="reqQuantityInput"
+              class="form-control"
+              min="0.1"
+              step="any"
+              required
+              aria-describedby="reqQuantityError"
+            />
+            <p class="field-error" id="reqQuantityError" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="reqNoteInput" class="form-label">Pickup Coordination Note</label>
+            <textarea
+              id="reqNoteInput"
+              class="form-control form-textarea"
+              rows="3"
+              placeholder="e.g., Volunteer arriving by 6:45 PM with insulated containers..."
+            ></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" id="confirmRequestBtn" class="btn btn-primary">Confirm Request</button>
+            <button type="button" class="btn btn-outline" data-close-browse-modal="requestFoodModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (auth -> data -> ngo controller) -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/ngo.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Manage, filter, edit, and track all your surplus food donations on MealMitra."
+  />
+  <title>My Donations — MealMitra Donor Dashboard</title>
+
+  <!-- Google Fonts with reliable system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Brand Tokens + Dedicated Dashboard Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/mealmitra-logo.svg" />
+</head>
+<body class="dashboard-body">
+  <a class="skip-link" href="#dashboardMain">Skip to my donations</a>
+
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION (Reused from Donor Dashboard)
+         =================================================================== -->
+    <aside class="sidebar" id="dashboardSidebar" aria-label="Donor Sidebar Navigation">
+      <div class="sidebar-brand-row">
+        <a href="../index.html" class="brand brand-footer" aria-label="MealMitra Home">
+          <img
+            src="../assets/icons/mealmitra-logo.svg"
+            alt="MealMitra Logo"
+            class="brand-icon"
+            width="38"
+            height="38"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Meal<span>Mitra</span></span>
+            <span class="brand-tagline">Donor Workspace</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="sidebar-close"
+          id="sidebarClose"
+          aria-label="Close navigation sidebar"
+        >
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="sidebar-section-label">Menu</p>
+      <nav class="sidebar-nav" aria-label="Donor Dashboard Links">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="add-donation.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8.2v7.6M8.2 12h7.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Add Donation</span>
+        </a>
+
+        <a href="my-donations.html" class="sidebar-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 7h14M5 12h14M5 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>My Donations</span>
+        </a>
+
+        <a href="requests.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8A2.5 2.5 0 0 1 17.5 17H9l-5 3.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 9.5h6M9 12.8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Requests</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Back to Website</span>
+        </a>
+
+        <button type="button" class="sidebar-link sidebar-logout" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 16l4-4-4-4M19 12H9M13 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- ===================================================================
+         MAIN CONTENT AREA
+         =================================================================== -->
+    <div class="dashboard-main">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Open navigation sidebar"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="topbar-greeting">
+            <h1 class="topbar-title">My Donations</h1>
+            <p class="topbar-subtitle" id="myDonationsSubtitle">Manage and track all listings posted by your account.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="dashboard.html" class="topbar-back-link">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.833 10H4.167m0 0L9.167 5m-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Back to Dashboard</span>
+          </a>
+
+          <div class="profile-chip" aria-label="Logged-in user profile">
+            <span class="profile-avatar" id="profileInitials" aria-hidden="true">DN</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="profileName">Demo Donor</span>
+              <span class="profile-role" id="profileRole">Donor</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main id="dashboardMain" class="dashboard-content">
+        <!-- Live Action Toast Banner -->
+        <div id="myDonationsAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <!-- Intro Row -->
+        <div class="overview-intro">
+          <div>
+            <h2 class="overview-heading">Your Donation Listings</h2>
+            <p class="panel-subtext">Showing records linked strictly to <strong id="ownerEmailLabel">—</strong>. Only <strong>Available</strong> items can be edited.</p>
+          </div>
+          <a href="add-donation.html" class="btn btn-primary">
+            + Add New Donation
+          </a>
+        </div>
+
+        <!-- A. Five Dynamic Donation Statistics -->
+        <section class="kpi-grid kpi-grid-5" aria-label="My Donation Statistics">
+          <article class="kpi-card kpi-card-compact">
+            <span class="kpi-label">Total Donations</span>
+            <p class="kpi-value" id="myStatTotal">0</p>
+          </article>
+          <article class="kpi-card kpi-card-compact">
+            <span class="kpi-label">Available</span>
+            <p class="kpi-value text-fresh" id="myStatAvailable">0</p>
+          </article>
+          <article class="kpi-card kpi-card-compact">
+            <span class="kpi-label">Requested</span>
+            <p class="kpi-value text-amber" id="myStatRequested">0</p>
+          </article>
+          <article class="kpi-card kpi-card-compact">
+            <span class="kpi-label">Collected</span>
+            <p class="kpi-value text-teal" id="myStatCollected">0</p>
+          </article>
+          <article class="kpi-card kpi-card-compact">
+            <span class="kpi-label">Expired</span>
+            <p class="kpi-value text-danger" id="myStatExpired">0</p>
+          </article>
+        </section>
+
+        <!-- C. Search, Filter & Sorting Toolbar -->
+        <section class="table-card" aria-labelledby="listingsHeading">
+          <div class="toolbar-panel">
+            <div class="toolbar-top-row">
+              <div class="search-field">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <label for="donationSearch" class="sr-only">Search donations by food name</label>
+                <input
+                  type="search"
+                  id="donationSearch"
+                  class="search-input"
+                  placeholder="Search by food name..."
+                />
+              </div>
+
+              <div class="toolbar-controls">
+                <div class="sort-wrap">
+                  <label for="donationSort" class="sort-label">Sort:</label>
+                  <select id="donationSort" class="sort-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="expiry">Expiry Date (Soonest First)</option>
+                  </select>
+                </div>
+
+                <button type="button" id="clearFiltersBtn" class="btn btn-outline btn-sm">
+                  Clear Filters
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-bottom-row">
+              <div class="table-filters" role="tablist" aria-label="Filter my donations by status">
+                <button type="button" class="table-filter-btn active" data-my-filter="All" role="tab" aria-selected="true">All</button>
+                <button type="button" class="table-filter-btn" data-my-filter="Available" role="tab" aria-selected="false">Available</button>
+                <button type="button" class="table-filter-btn" data-my-filter="Requested" role="tab" aria-selected="false">Requested</button>
+                <button type="button" class="table-filter-btn" data-my-filter="Collected" role="tab" aria-selected="false">Collected</button>
+                <button type="button" class="table-filter-btn" data-my-filter="Expired" role="tab" aria-selected="false">Expired</button>
+              </div>
+              <p class="result-count" id="resultCountLabel">Showing 0 donations</p>
+            </div>
+          </div>
+
+          <h2 id="listingsHeading" class="sr-only">Donation Listings</h2>
+
+          <!-- Desktop Responsive Table -->
+          <div class="table-scroll desktop-listings-view" id="myTableContainer">
+            <table class="data-table data-table-wide">
+              <thead>
+                <tr>
+                  <th scope="col">Food Name</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Pickup Location</th>
+                  <th scope="col">Posted</th>
+                  <th scope="col">Expiry</th>
+                  <th scope="col">Pickup Window</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="myDonationsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Stacked Cards View -->
+          <div class="mobile-listings-view" id="myDonationsCardsContainer"></div>
+
+          <!-- Friendly Empty State -->
+          <div class="empty-state" id="myEmptyState" hidden>
+            <span class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9ZM6 6h12l2 4H4l2-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3 id="myEmptyTitle">No donations found</h3>
+            <p id="myEmptyText">You haven't posted any donations yet.</p>
+            <div class="empty-actions">
+              <a href="add-donation.html" id="myEmptyAddBtn" class="btn btn-primary">Add New Donation</a>
+              <button type="button" id="myEmptyClearBtn" class="btn btn-outline" hidden>Clear Filters</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dashboard-footer">
+        <p>&copy; <span id="dashYear">2026</span> MealMitra. Demo donor portal using localStorage.</p>
+        <p>Save Food. Share Happiness.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       D. DONATION DETAILS MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="myDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" data-close-modal="myDetailModal" aria-label="Close donation details">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-body">
+        <p class="section-eyebrow" id="mdCategory">Category</p>
+        <div class="modal-title-row">
+          <h3 id="mdTitle" class="modal-title">Food Name</h3>
+          <span class="status-pill badge-available" id="mdStatus">Available</span>
+        </div>
+
+        <p class="modal-disclaimer">
+          Donation ID: <strong id="mdId">—</strong> &middot; Stored locally in browser demo storage.
+        </p>
+
+        <dl class="modal-details-list">
+          <div>
+            <dt>Quantity</dt>
+            <dd id="mdQuantity">—</dd>
+          </div>
+          <div>
+            <dt>Posted Date</dt>
+            <dd id="mdPosted">—</dd>
+          </div>
+          <div>
+            <dt>Preparation Date</dt>
+            <dd id="mdPrepDate">—</dd>
+          </div>
+          <div>
+            <dt>Expiry Date</dt>
+            <dd id="mdExpiry">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Location</dt>
+            <dd id="mdLocation">—</dd>
+          </div>
+          <div>
+            <dt>Pickup Schedule</dt>
+            <dd id="mdPickupSchedule">—</dd>
+          </div>
+          <div>
+            <dt>Contact Person</dt>
+            <dd id="mdContactPerson">—</dd>
+          </div>
+          <div>
+            <dt>Contact Number</dt>
+            <dd id="mdContactNumber">—</dd>
+          </div>
+        </dl>
+
+        <div class="detail-text-block">
+          <h4>Food Description</h4>
+          <p id="mdDescription">—</p>
+        </div>
+
+        <div class="detail-text-block">
+          <h4>Storage Instructions</h4>
+          <p id="mdStorage">—</p>
+        </div>
+
+        <p class="modal-notes" id="mdRequester" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" data-close-modal="myDetailModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       E. EDIT DONATION MODAL (Available donations only)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="editDonationModal" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card modal-card-xl">
+      <button type="button" class="modal-close" data-close-modal="editDonationModal" aria-label="Close edit dialog">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-body">
+        <p class="section-eyebrow">Edit Available Listing</p>
+        <h3 id="editModalTitle" class="modal-title">Edit Donation</h3>
+        <p class="modal-disclaimer">
+          Editing ID: <strong id="editIdDisplay">—</strong> &middot; Original ID, status, and donor ownership are preserved.
+        </p>
+
+        <div id="editFormAlert" class="form-alert" role="status" aria-live="polite" hidden></div>
+
+        <form id="editDonationForm" class="edit-form" novalidate>
+          <input type="hidden" id="editDonationId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="editFoodName" class="form-label">Food Name <span class="required-mark">*</span></label>
+              <input type="text" id="editFoodName" class="form-control" required />
+              <p class="field-error" id="editFoodNameError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editCategory" class="form-label">Category <span class="required-mark">*</span></label>
+              <select id="editCategory" class="form-control" required>
+                <option value="Cooked Meals">Cooked Meals</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Packaged Food">Packaged Food</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error" id="editCategoryError" hidden></p>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="editDescription" class="form-label">Description <span class="required-mark">*</span></label>
+              <textarea id="editDescription" class="form-control form-textarea" rows="2" required></textarea>
+              <p class="field-error" id="editDescriptionError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editQuantity" class="form-label">Quantity <span class="required-mark">*</span></label>
+              <input type="number" id="editQuantity" class="form-control" min="0.1" step="any" required />
+              <p class="field-error" id="editQuantityError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editQuantityUnit" class="form-label">Quantity Unit <span class="required-mark">*</span></label>
+              <select id="editQuantityUnit" class="form-control" required>
+                <option value="Meals">Meals</option>
+                <option value="Kg">Kg</option>
+                <option value="Packets">Packets</option>
+                <option value="Boxes">Boxes</option>
+              </select>
+              <p class="field-error" id="editQuantityUnitError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editExpiryDate" class="form-label">Expiry Date <span class="required-mark">*</span></label>
+              <input type="date" id="editExpiryDate" class="form-control" required />
+              <p class="field-error" id="editExpiryDateError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editPickupDate" class="form-label">Pickup Date <span class="required-mark">*</span></label>
+              <input type="date" id="editPickupDate" class="form-control" required />
+              <p class="field-error" id="editPickupDateError" hidden></p>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="editStorage" class="form-label">Storage Instructions <span class="required-mark">*</span></label>
+              <input type="text" id="editStorage" class="form-control" required />
+              <p class="field-error" id="editStorageError" hidden></p>
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="editPickupLocation" class="form-label">Pickup Location <span class="required-mark">*</span></label>
+              <input type="text" id="editPickupLocation" class="form-control" required />
+              <p class="field-error" id="editPickupLocationError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editStartTime" class="form-label">Pickup Start Time <span class="required-mark">*</span></label>
+              <input type="time" id="editStartTime" class="form-control" required />
+              <p class="field-error" id="editStartTimeError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editEndTime" class="form-label">Pickup End Time <span class="required-mark">*</span></label>
+              <input type="time" id="editEndTime" class="form-control" required />
+              <p class="field-error" id="editEndTimeError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editContactPerson" class="form-label">Contact Person <span class="required-mark">*</span></label>
+              <input type="text" id="editContactPerson" class="form-control" required />
+              <p class="field-error" id="editContactPersonError" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="editContactNumber" class="form-label">Contact Number <span class="required-mark">*</span></label>
+              <input type="tel" id="editContactNumber" class="form-control" required />
+              <p class="field-error" id="editContactNumberError" hidden></p>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="button" class="btn btn-outline" data-close-modal="editDonationModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       F. DELETE CONFIRMATION MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="deleteConfirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-compact">
+      <button type="button" class="modal-close" data-close-modal="deleteConfirmModal" aria-label="Close delete confirmation">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-body delete-modal-body">
+        <div class="delete-icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.8A.8.8 0 0 1 9.8 4h4.4a.8.8 0 0 1 .8.8V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 id="deleteModalTitle" class="modal-title">Delete This Donation?</h3>
+        <p class="delete-modal-text">
+          You are about to permanently remove <strong id="deleteTargetName">—</strong>
+          (<span id="deleteTargetId">—</span>) from your local demo records. This cannot be undone.
+        </p>
+        <div class="modal-actions modal-actions-center">
+          <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Yes, Delete</button>
+          <button type="button" class="btn btn-outline" data-close-modal="deleteConfirmModal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/donor.js"></script>
+</body>
+</html>
